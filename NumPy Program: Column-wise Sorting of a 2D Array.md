@@ -1,52 +1,38 @@
-# # NumPy Program: Find Indices Where Elements in Array x are Greater Than or Equal to Corresponding Elements in Array y
+# NumPy Program: Column-wise Sorting of a 2D Array
 
 ## 🎯 Aim
-To write a Python program using **NumPy** that finds the indices where elements in array `x` are greater than or equal to their corresponding elements in array `y`.
+To write a **NumPy** program that sorts the elements in each column of a given 2D array in ascending order.
 
 ## 🧠 Algorithm
-1. **Import NumPy**: Import the NumPy library.
-2. **Define Arrays**: Define two NumPy arrays, `x` and `y`, with the same shape (i.e., same number of elements).
-3. **Use Boolean Indexing**: 
-   - `x > y` gives a boolean array where elements of `x` are greater than `y`.
-   - `x == y` gives a boolean array where elements of `x` are equal to `y`.
-4. **Find Indices**: Use `np.where()` to get the indices where the conditions `x >= y` are satisfied.
-5. **Print Indices**: Print the indices where the condition holds true.
 
-## 🧾 Program# # NumPy Program: Find Indices Where Elements in Array x are Greater Than or Equal to Corresponding Elements in Array y
-
-## 🎯 Aim
-To write a Python program using **NumPy** that finds the indices where elements in array `x` are greater than or equal to their corresponding elements in array `y`.
-
-## 🧠 Algorithm
-1. **Import NumPy**: Import the NumPy library.
-2. **Define Arrays**: Define two NumPy arrays, `x` and `y`, with the same shape (i.e., same number of elements).
-3. **Use Boolean Indexing**: 
-   - `x > y` gives a boolean array where elements of `x` are greater than `y`.
-   - `x == y` gives a boolean array where elements of `x` are equal to `y`.
-4. **Find Indices**: Use `np.where()` to get the indices where the conditions `x >= y` are satisfied.
-5. **Print Indices**: Print the indices where the condition holds true.
+1. **Import NumPy**: Start by importing the NumPy library.
+2. **Get Input**: Accept a 2D NumPy array from the user.
+3. **Sort Column-wise**: Use the `np.sort()` function with `axis=0` to sort each column in ascending order.
+4. **Store Result**: Store the sorted result in a new array.
+5. **Display Output**: Print the original array and the column-wise sorted array.
 
 ## 🧾 Program
-
 Add code here
 ```
 import numpy as np
+rows = int(input("Enter number of rows: ")) 
+cols = int(input("Enter number of columns: "))
 
-x = np.array([10, 20, 30, 40, 50]) 
-y = np.array([15, 20, 25, 35, 60])
-greater_than = x > y 
-equal_to = x == y
-condition = x >= y 
-indices = np.where(condition)
-print("x:", x) 
-print("y:", y) 
-print("x >= y condition:", condition) 
-print("Indices where x >= y:", indices[0])
+print(f"Enter {rows * cols} elements row-wise (separated by space):") 
+elements = list(map(int, input().split()))
+
+original_array = np.array(elements).reshape(rows, cols)
+
+sorted_array = np.sort(original_array, axis=0)
+
+print("\nOriginal Array:\n", original_array) 
+print("\nColumn-wise Sorted Array:\n", sorted_array)
+
 ```
 
 ## Output
-
-<img width="1633" height="566" alt="image" src="https://github.com/user-attachments/assets/4d4cb4db-2f48-4142-9b4d-86c60630a89f" />
+<img width="1715" height="585" alt="image" src="https://github.com/user-attachments/assets/9acfc430-0ec7-495b-a482-69b05399af43" />
 
 ## Result
-Thus To write a Python program using NumPy that finds the indices where elements in array x are greater than or equal to their corresponding elements in array y. Hence the code has been executed successfully.
+Thus To write a NumPy program that sorts the elements in each column of a given 2D array in ascending order. Hence the code has been executed successfully.
+
